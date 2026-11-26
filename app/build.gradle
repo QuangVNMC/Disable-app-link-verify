@@ -3,30 +3,33 @@ plugins {
 }
 
 android {
-    compileSdkVersion 32
-    buildToolsVersion "32.0.0"
+    namespace 'io.github.tehcneko.applinkverify'
+    compileSdk 35
+    buildToolsVersion '37.0.0'
 
     defaultConfig {
-        applicationId "io.github.tehcneko.applinkverify"
-        minSdkVersion 31
-        targetSdkVersion 32
+        applicationId 'io.github.tehcneko.applinkverify'
+        minSdk 33              // Android 13+
+        targetSdk 35
         versionCode 1
-        versionName "1.0.0"
+        versionName '1.0.0'
     }
 
     buildTypes {
         release {
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_11
-        targetCompatibility JavaVersion.VERSION_11
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
-    dependenciesInfo.includeInApk false
+    dependenciesInfo {
+        includeInApk false
+    }
 }
 
 dependencies {
